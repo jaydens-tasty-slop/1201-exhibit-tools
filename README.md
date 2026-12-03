@@ -20,6 +20,15 @@ Subcommands `drive`, `scan` and `seal` are also available; run it with no argume
 Reports whether a DVD carries CSS by reading the disc's copyright flag; it prints `CSS` or `NO CSS`.
 Called by `bench-capture.sh disc ... dvd`. Run: `bench/dvd-css-check.sh --verbose /dev/sr0`.
 
+## bench/dvd-title-css-probe.py
+
+Lists a DVD-Video disc's titles and running times, and tests each title for CSS. It reads the drive's copyright
+flag and region, reads the title table and each title's length from the disc's IFO files (which are never
+scrambled), then asks the drive for evenly spaced 16-sector reads across each title's video files without
+authenticating, and counts how many the drive refuses as scrambled (sense 5/6F/03). It issues only INQUIRY,
+READ DVD STRUCTURE and READ(10); data read is discarded. Linux only; needs `isoinfo`.
+Run: `python3 -I bench/dvd-title-css-probe.py /dev/sg1`.
+
 ## bench/win-capture.ps1
 
 Records a Windows computer's version, firmware, CPU, SGX state, graphics, optical drives, and installed
@@ -51,7 +60,7 @@ Each record in the appendices names the program and version it came from. Progra
 - GNU ddrescue 1.29 / 1.30: https://www.gnu.org/software/ddrescue/
 - sg3_utils 2.48 (`sg_inq`, `sg_raw`, `sg_get_config`): https://sg.danny.cz/sg/
 - xorriso 1.5.8: https://www.gnu.org/software/xorriso/
-- dvd+rw-tools (`dvd+rw-mediainfo`), `lsdvd`, `lsblk`, `blkid`, `dd`, `sha256sum`.
+- dvd+rw-tools (`dvd+rw-mediainfo`), `lsdvd`, `lsblk`, `blkid`, `dd`, `sha256sum`, `isoinfo` (cdrtools / genisoimage).
 - Blu-ray title and disc-info utilities `bd_info`, `bd_list_titles` (VideoLAN): https://www.videolan.org/
 - scrcpy 5.0.1 and Android `adb logcat`: https://github.com/Genymobile/scrcpy
 - Windows `pktmon`, PowerShell; Chromium 157 and Chrome 158 (console and version pages); `curl`.
